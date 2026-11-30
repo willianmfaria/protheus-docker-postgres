@@ -69,3 +69,4 @@ As portas ficam no `.env` e são as mesmas do 2410, então suba um ambiente de c
 - **Mais de um ambiente no WebApp:** a partir da 2510, só abrem pela porta multiprotocolo os ambientes listados em `APP_ENVIRONMENT_EXTRA`, no `[General]` do ini. Ao criar outro ambiente, inclua-o nessa chave.
 - **SmartView:** não faz parte deste ambiente, pois a TOTVS não publica imagem oficial dele.
 - **Apple Silicon:** as imagens só existem para amd64 e rodam emuladas, com desempenho menor que o nativo.
+- **"Conexão interrompida" no WebApp (Apple Silicon):** se a sessão cair logo ao abrir e o log do `appserver` mostrar `Error 4 (Interrupted system call)` seguido de `Communication error: Sync error`, desligue o Rosetta. No Docker Desktop, em **Settings**, desmarque **Use Rosetta for x86_64/amd64 emulation on Apple Silicon**, clique em **Apply & restart** e suba o ambiente de novo. Os containers passam a rodar em QEMU. A opção vale para todo o Docker da máquina.
